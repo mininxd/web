@@ -64,11 +64,7 @@ if (!isAllowedOrigin()) {
       if (blockedRedirect) blockedRedirect.innerText = i.toString();
 
       if (i <= 0) {
-        if (document.referrer) {
-          window.location.href = document.referrer;
-        } else {
-          window.history.back();
-        }
+        window.history.back();
         setTimeout(() => {
           window.close();
         }, 100);
