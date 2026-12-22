@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const base_api = import.meta.env.VITE_ENDPOINT || "https://api.example.com";
+const base_api = import.meta.env.VITE_ENDPOINT || "https://api.mininxd.tech";
 
 // Get DNS stats from API endpoint
 export async function getDnsStats() {
@@ -27,7 +27,7 @@ export async function getClientDnsInfo(ip) {
 
 export async function getIpInfo(ip) {
   try {
-    let response = await axios.get(`https://api.mininxd.xyz/ip/${ip}`);
+    let response = await axios.get(`https://api-mininxd.vercel.app/ip/${ip}`);
     return response.data.data;
   } catch(e) { 
     return ""

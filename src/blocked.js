@@ -7,7 +7,7 @@ const blocked_redirect = document.getElementById("blocked_redirect");
 // Note: checking window.location.origin instead of href ensures we match the domain logic
 // However, the original code checked !...includes, which implies if it's NOT the mininxd domain, it's blocked.
 const allowedOrigins = [
-  "dns.mininxd.xyz",
+  "dns.mininxd.tech",
   "http://localhost:5173"
 ];
 
