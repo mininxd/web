@@ -24,6 +24,7 @@
   "click_to_copy": "Klik untuk menyalin",
   "copied": "Disalin!",
   "unknown": "Tidak diketahui",
+  "ipv6_available": "IPv6: {{address}}",
   "back_to_home_title": "Kembali ke halaman DNS utama",
   "toggle_ip_visibility": "Tampilkan atau sembunyikan alamat IP",
   "meta_title_home": "MININXD DNS — dns.mininxd.tech",

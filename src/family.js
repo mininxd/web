@@ -5,6 +5,7 @@ import {
   renderTopBlocked,
   setupIpMask,
   updateConnectionStatus,
+  updateIpv6Status,
 } from "./lib/status";
 
 async function main() {
@@ -15,6 +16,8 @@ async function main() {
   const setStatus = (text) => {
     if (statusEl) statusEl.textContent = text;
   };
+
+  updateIpv6Status(document.getElementById("IPv6Status"));
 
   let ipv4;
   try {

@@ -24,6 +24,7 @@
   "click_to_copy": "Click to copy",
   "copied": "Copied!",
   "unknown": "Unknown",
+  "ipv6_available": "IPv6: {{address}}",
   "back_to_home_title": "Back to DNS home",
   "toggle_ip_visibility": "Toggle IP address visibility",
   "meta_title_home": "MININXD DNS — dns.mininxd.tech",

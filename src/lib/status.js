@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
-import { getClientDnsInfo, getIpInfo } from "./api";
+import { getClientDnsInfo, getIpInfo, getIpv6Address } from "./api";
 import { t } from "./i18n";
 import informationIcon from "./icons/information-fill.svg?raw";
 
@@ -182,8 +182,21 @@ export function renderTopBlocked(response, wrapperEl, containerEl) {
   });
 }
 
-export function applyDesktopLayout({ urlIds = [] } = {}) {
-  if (navigator.userAgent.includes("Mobile")) return;
+export async function updateIpv6Status(el) {
+  if (!el) return;
+
+  el.textContent = "";
+  el.style.display = "none";
+
+  const address = await getIpv6Address();
+  // Probe host down or no IPv6 route: leave the page showing IPv4 only.
+  if (!address) return;
+
+  el.textContent = t("ipv6_available", "IPv6: {{address}}", { address });
+  el.style.display = "";
+}
+
+export function applyDesktopLayout({ urlIds = [] } = {}) {  if (navigator.userAgent.includes("Mobile")) return;
 
   document.getElementById("html")?.classList.add("flex", "justify-center");
   document.querySelectorAll(".field").forEach((field) => {
