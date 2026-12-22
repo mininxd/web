@@ -1,5 +1,5 @@
 import { getClientIp, getDnsStats } from "./lib/api";
-import { applyTranslations, t } from "./lib/i18n";
+import { applyTranslations, styleLegendHyphens, t } from "./lib/i18n";
 import {
   applyDesktopLayout,
   renderTopBlocked,
@@ -10,6 +10,7 @@ import {
 
 async function main() {
   applyTranslations();
+  styleLegendHyphens();
 
   const statusEl = document.getElementById("ConnectionStatus");
   const connectedEl = document.getElementById("isConnected");

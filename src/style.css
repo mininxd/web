@@ -25,3 +25,12 @@
   display: inline-block;
   vertical-align: -0.125em;
 }
+
+.legend-hyphen {
+  font-weight: 300;
+  color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+}
+
+.field {
+  border-color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+}

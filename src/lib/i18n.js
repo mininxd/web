@@ -72,3 +72,22 @@ export function applyTranslations(root = document) {
     if (value !== undefined) el.setAttribute("aria-label", value);
   });
 }
+
+export function styleLegendHyphens(root = document) {
+  root.querySelectorAll("legend[data-i18n]").forEach((el) => {
+    const text = el.textContent;
+    if (!text?.includes("-")) return;
+
+    const fragment = document.createDocumentFragment();
+    text.split("-").forEach((part, index) => {
+      if (index > 0) {
+        const dash = document.createElement("span");
+        dash.className = "legend-hyphen";
+        dash.textContent = "-";
+        fragment.append(dash);
+      }
+      fragment.append(part);
+    });
+    el.replaceChildren(fragment);
+  });
+}
