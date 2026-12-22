@@ -17,7 +17,6 @@ export async function getDnsStats() {
 export async function getClientDnsInfo(ip) {
   try {
     const response = await axios.get(`${base_api}/dns/query?ip=${ip}`);
-    console.log(response.data)
     return response.data;
   } catch (error) {
     console.error('Error fetching client DNS info:', error);

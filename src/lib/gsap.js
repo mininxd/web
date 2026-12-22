@@ -1,15 +1,13 @@
 import gsap from "gsap";
-import axios from "axios";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+import { getClientIp } from "./api";
+
 gsap.registerPlugin(ScrambleTextPlugin);
 
-
-(async() => {
-let ip = await axios.get("https://api-mininxd.vercel.app/ip");
-const ipv4 = ip.data.ip.ipv4
-
-gsap.to("#title_header", {
-  duration: 1, 
-  scrambleText: "MININXD DNS"
-});
-})()
+(async () => {
+  await getClientIp().catch(() => null);
+  gsap.to("#title_header", {
+    duration: 1,
+    scrambleText: "MININXD DNS",
+  });
+})();

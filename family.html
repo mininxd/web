@@ -6,7 +6,12 @@
     <link rel="stylesheet" href="./src/style.css">
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dns.mininxd.tech</title>
+    <meta name="description" content="MININXD Family DNS — adult content, ads, and trackers blocked for a safer family internet experience." data-i18n-content="meta_description_family" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="MININXD Family DNS" data-i18n-content="meta_title_family" />
+    <meta property="og:description" content="Adult content, ads, and trackers blocked for a safer family internet experience." data-i18n-content="meta_description_family" />
+    <meta property="og:type" content="website" />
+    <title data-i18n="meta_title_family">Family DNS — dns.mininxd.tech</title>
     <script type="module" src="./src/family.js"></script>
   </head>
 
@@ -30,9 +35,9 @@
             </div>
 
             <div class="text-center w-full mt-8 font-jetbrains">
-              <span id="getting_ip_text" class="ipv4 font-outfit text-5xl font-medium">Getting your IP...</span>
+              <span id="getting_ip_text" class="ipv4 font-outfit text-5xl font-medium" data-i18n="getting_ip_text" role="button" tabindex="0" aria-label="Toggle IP address visibility" data-i18n-aria-label="toggle_ip_visibility">Getting your IP...</span>
               <br>
-              <span id="ConnectionStatus"></span><br>
+              <span id="ConnectionStatus" role="status" aria-live="polite"></span><br>
             </div>
 
             <div class="px-2">
@@ -47,7 +52,7 @@
         <div class="lg:col-auto mb-4">
           <div id="topBlockedWrapper" class="hidden h-0 max-h-0 w-full">
             <div class="card-body border border-gray-500 rounded-md p-4">
-              <h1 id="top_blocked_domains_text" class="font-bold text-xl font-jetbrains mb-2">Top Blocked Domains :</h1>
+              <h1 id="top_blocked_domains_text" class="font-bold text-xl font-jetbrains mb-2" data-i18n="top_blocked_domains_text">Top Blocked Domains :</h1>
               <div id="topBlocked" class="text-sm font-outfit space-y-1">
               </div>
             </div>
@@ -56,7 +61,7 @@
 
       </div>
 
-      <div id="footer" class="mt-12 text-center opacity-30">dns.mininxd.tech</div>
+      <div id="footer" class="mt-12 text-center opacity-30"><a href="/" class="hover:underline" title="Back to DNS home" data-i18n-title="back_to_home_title">dns.mininxd.tech</a></div>
 
     </div>
   </body>
