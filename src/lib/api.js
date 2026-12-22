@@ -27,9 +27,10 @@ export async function getClientDnsInfo(ip) {
 
 export async function getIpInfo(ip) {
   try {
-    let response = await axios.get(`https://api-mininxd.vercel.app/ip/${ip}`);
-    return response.data.data;
+    let response = await axios.get(`${base_api}/ip/${ip}`);
+    return response.data?.data || null;
   } catch(e) { 
-    return ""
+    console.error('Error fetching IP info:', e);
+    return null;
   }
 }

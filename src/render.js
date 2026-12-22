@@ -34,7 +34,7 @@ const wrapperElement = `
                 <fieldset class="field border-1 rounded-md w-full h-full flex flex-col justify-center">
                   <legend id="dns_over_https_text" class="text-lg ml-2">DNS-over-HTTPS</legend>
                   <p id="dohUrl" class="font-jetbrains font-bold text-lg px-2 tooltip tooltip-xs mb-1 break-all" data-tip="Copied!">https://dns.mininxd.tech</p>
-<!--                  <p id="familyDohUrl" class="font-jetbrains font-bold text-md px-2 tooltip tooltip-xs mb-1 break-all" data-tip="Copied!">https://dns.mininxd.xyz/family</p> -->
+                  <p id="familyDohUrl" class="font-jetbrains font-bold text-md px-2 tooltip tooltip-xs mb-1 break-all" data-tip="Copied!">https://dns.mininxd.tech/family</p>
                 </fieldset>
  <!--               <a href="https://docs-mininxd.vercel.app/dns/doh.html" target="_blank" class="mt-2">
                   <span id="how_to_connect_doh_text" class="font-jetbrains px-2 underline">

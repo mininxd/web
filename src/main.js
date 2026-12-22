@@ -83,9 +83,9 @@ if(isIndonesian) {
 }
 
 // Get client DNS info to determine connection protocol
-getClientDnsInfo(ipv4).then(async (clientInfo) => {
-  let client_proto = clientInfo.client_proto;
-  let client_name = clientInfo.client_info?.name?.trim();
+getClientDnsInfo(ipv4).then(async (dnsClient) => {
+  let client_proto = dnsClient?.client_proto;
+  let client_name = dnsClient?.client_info?.name?.trim();
 
   if (client_proto == "doh") client_proto = "DoH";
   if (client_proto == "dot") client_proto = "DoT";
@@ -111,13 +111,19 @@ getClientDnsInfo(ipv4).then(async (clientInfo) => {
   }
 
   // Add network information if available
-  if (clientInfo.client_info?.whois) {
-  let orgname = clientInfo.client_info.whois.orgname;
+  if (dnsClient?.client_info?.whois) {
+  let orgname = dnsClient.client_info.whois.orgname;
 
   // If whois is empty or has no orgname, fall back to API
-  if (!orgname && Object.keys(clientInfo.client_info.whois).length === 0) {
+  if (!orgname) {
     const ipInfo = await getIpInfo(ipv4);
-    orgname = ipInfo?.org.toUpperCase() || "Unknown";
+    orgname = String(
+      ipInfo?.org ||
+      ipInfo?.organization?.name ||
+      ipInfo?.info?.name ||
+      ipInfo?.asn?.organization?.name ||
+      "Unknown"
+    ).toUpperCase();
   }
 
 if(navigator.userAgent.includes("Mobile") && orgname.length >= 18) {
