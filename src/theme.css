@@ -36,3 +36,29 @@
   --depth: 0;
   --noise: 0;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="emerald"] {
+    color-scheme: dark;
+    --color-base-100: oklch(22% 0.015 260);
+    --color-base-200: oklch(27% 0.018 260);
+    --color-base-300: oklch(33% 0.02 260);
+    --color-base-content: oklch(94% 0.01 260);
+    --color-primary: oklch(70% 0.14 153.45);
+    --color-primary-content: oklch(22% 0.04 162.24);
+    --color-secondary: oklch(65% 0.18 261.294);
+    --color-secondary-content: oklch(98% 0.01 261);
+    --color-accent: oklch(75% 0.14 33.2);
+    --color-accent-content: oklch(20% 0.03 33.2);
+    --color-neutral: oklch(30% 0.03 262.988);
+    --color-neutral-content: oklch(95% 0.005 247.838);
+    --color-info: oklch(72.06% 0.191 231.6);
+    --color-info-content: oklch(15% 0.02 231.6);
+    --color-success: oklch(64.8% 0.15 160);
+    --color-success-content: oklch(15% 0.02 160);
+    --color-warning: oklch(84.71% 0.199 83.87);
+    --color-warning-content: oklch(20% 0.03 83.87);
+    --color-error: oklch(71.76% 0.221 22.18);
+    --color-error-content: oklch(18% 0.03 22.18);
+  }
+}

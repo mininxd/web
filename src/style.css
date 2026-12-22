@@ -18,3 +18,10 @@
   font-weight: auto;
   font-style: normal;
 }
+
+.tooltip-icon svg {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+}

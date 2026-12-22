@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { getClientDnsInfo, getIpInfo } from "./api";
 import { t } from "./i18n";
+import informationIcon from "./icons/information-fill.svg?raw";
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
@@ -80,11 +81,9 @@ async function renderNetworkRow(connectedEl, whois, ipv4) {
     const short = document.createElement("span");
     short.textContent = `${orgname.slice(0, 16)}... `;
     const tip = document.createElement("span");
-    tip.className = "font-jetbrains tooltip tooltip-left";
+    tip.className = "font-jetbrains tooltip tooltip-left tooltip-icon";
     tip.setAttribute("data-tip", orgname);
-    const icon = document.createElement("i");
-    icon.className = "ri-information-fill";
-    tip.append(icon);
+    tip.innerHTML = informationIcon;
     value.append(short, tip);
   } else {
     value.textContent = orgname;

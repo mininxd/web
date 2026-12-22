@@ -17,7 +17,6 @@
     "axios": "^1.13.2",
     "daisyui": "^5.5.5",
     "gsap": "^3.13.0",
-    "remixicon": "^4.7.0",
     "tailwindcss": "^4.1.17"
   }
 }

@@ -1,7 +1,6 @@
 import "./lib";
 import "./blocked.js";
 import "./render.js";
-import "remixicon/fonts/remixicon.css";
 import { getClientIp, getDnsStats } from "./lib/api";
 import { applyTranslations, t } from "./lib/i18n";
 import {
