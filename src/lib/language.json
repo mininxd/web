@@ -15,8 +15,12 @@
     "not_connected_dns": "Tidak Terhubung ke DNS",
     "connected_dns_with_name": "Terhubung ke DNS ({{protocol}} — {{name}})",
     "connected_dns": "Terhubung ke DNS ({{protocol}})",
+    "connected_family_dns": "Terhubung ke Family DNS ({{protocol}})",
+    "connected_regular_dns": "Terhubung ke DNS Reguler ({{protocol}})",
+    "connected_regular_dns_with_name": "Terhubung ke DNS Reguler ({{protocol}} — {{name}})",
     "connection_status_unknown": "Status koneksi tidak diketahui",
     "failed_load_dns_stats": "Gagal memuat statistik DNS",
-    "network_label": "Jaringan"
+    "network_label": "Jaringan",
+    "family_page_notice": "Anda sedang berada di halaman Family DNS — konten dewasa diblokir. Periksa status koneksi di bawah untuk memastikan Anda terlindungi."
   }
 }

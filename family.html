@@ -6,10 +6,13 @@
     <link rel="stylesheet" href="./src/style.css">
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dns.mininxd.tech</title>
+    <title>dns.mininxd.tech</title>
+    <script type="module" src="./src/family.js"></script>
   </head>
 
-    <body class="bg-base-100 text-base-content min-h-screen flex flex-col items-center py-6">
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col items-center py-6">
+
+    <div class="w-full max-w-6xl px-4 flex-grow">
 
       <h1 id="title_header" class="text-center font-bold font-outfit text-5xl">MININXD DNS</h1>
 
@@ -20,8 +23,41 @@
 
           <div id="headerWrapper" class="w-full">
             <div class="text-center">
-              <span id="subtitle_text" class="block">Block Ads, Malware, and Stay Safe Online</span>
+              <span id="subtitle_text" class="block" data-i18n="subtitle_text">Block Ads, Malware, and Stay Safe Online</span>
+              <span id="family_page_notice" class="block mt-2 text-sm font-jetbrains opacity-70" data-i18n="family_page_notice">
+                You are on the Family DNS page — adult content is blocked. Check your connection status below to confirm you are protected.
+              </span>
             </div>
-            
-    </body>
+
+            <div class="text-center w-full mt-8 font-jetbrains">
+              <span id="getting_ip_text" class="ipv4 font-outfit text-5xl font-medium">Getting your IP...</span>
+              <br>
+              <span id="ConnectionStatus"></span><br>
+            </div>
+
+            <div class="px-2">
+              <div id="isConnected" class="w-full bg-primary rounded-md px-2 text-white font-jetbrains">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Top Blocked Domains Column -->
+        <div class="lg:col-auto mb-4">
+          <div id="topBlockedWrapper" class="hidden h-0 max-h-0 w-full">
+            <div class="card-body border border-gray-500 rounded-md p-4">
+              <h1 id="top_blocked_domains_text" class="font-bold text-xl font-jetbrains mb-2">Top Blocked Domains :</h1>
+              <div id="topBlocked" class="text-sm font-outfit space-y-1">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="footer" class="mt-12 text-center opacity-30">dns.mininxd.tech</div>
+
+    </div>
+  </body>
 </html>

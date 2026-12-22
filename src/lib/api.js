@@ -25,6 +25,11 @@ export async function getClientDnsInfo(ip) {
   }
 }
 
+export async function getClientIp() {
+  const response = await axios.get(`${base_api}/ip`);
+  return response.data;
+}
+
 export async function getIpInfo(ip) {
   try {
     let response = await axios.get(`${base_api}/ip/${ip}`);
