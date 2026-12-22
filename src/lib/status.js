@@ -139,6 +139,30 @@ function formatConnectionStatus(dnsClient, detectProfile) {
   return t("connected_dns", "Connected to DNS ({{protocol}})", { protocol });
 }
 
+const STATUS_POLL_KEY = "mininxd:status-poll";
+const STATUS_POLL_INTERVAL = 1000;
+const STATUS_POLL_ATTEMPTS = 10;
+const STATUS_POLL_COOLDOWN = 60 * 1000;
+
+function canStartStatusPoll() {
+  try {
+    const last = Number(localStorage.getItem(STATUS_POLL_KEY) || 0);
+    return Date.now() - last >= STATUS_POLL_COOLDOWN;
+  } catch (error) {
+    return true;
+  }
+}
+
+function markStatusPoll() {
+  try {
+    localStorage.setItem(STATUS_POLL_KEY, String(Date.now()));
+  } catch (error) {
+    // Storage may be unavailable; polling still works, just without the cooldown.
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export async function updateConnectionStatus(
   ipv4,
   { statusEl, connectedEl, detectProfile = false } = {},
@@ -149,16 +173,29 @@ export async function updateConnectionStatus(
 
   setStatus(t("checking_dns_connection", "Checking DNS Connection..."));
 
-  try {
-    const dnsClient = await getClientDnsInfo(ipv4);
-    setStatus(formatConnectionStatus(dnsClient, detectProfile));
+  // Poll every second while disconnected, up to 10 attempts. Reloading the page
+  // within a minute of the previous session skips the loop (single check only).
+  const poll = Boolean(ipv4) && canStartStatusPoll();
+  if (poll) markStatusPoll();
 
-    if (dnsClient?.client_info?.whois && connectedEl) {
-      await renderNetworkRow(connectedEl, dnsClient.client_info.whois, ipv4);
+  const attempts = poll ? STATUS_POLL_ATTEMPTS : 1;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await sleep(STATUS_POLL_INTERVAL);
+
+    try {
+      const dnsClient = await getClientDnsInfo(ipv4);
+      setStatus(formatConnectionStatus(dnsClient, detectProfile));
+
+      if (dnsClient?.client_info?.whois && connectedEl) {
+        await renderNetworkRow(connectedEl, dnsClient.client_info.whois, ipv4);
+      }
+
+      if (dnsClient?.client_proto) return;
+    } catch (error) {
+      console.error("Error fetching client DNS info:", error);
+      setStatus(t("connection_status_unknown", "Connection status unknown"));
     }
-  } catch (error) {
-    console.error("Error fetching client DNS info:", error);
-    setStatus(t("connection_status_unknown", "Connection status unknown"));
   }
 }
 
