@@ -93,24 +93,29 @@ async function renderNetworkRow(connectedEl, whois, ipv4) {
   connectedEl.replaceChildren(row);
 }
 
+const CLIENT_NAME_MAX_LENGTH = 20;
+
 function formatConnectionStatus(dnsClient, detectProfile) {
   const rawProto = dnsClient?.client_proto;
   const protocol = rawProto === "doh" ? "DoH" : rawProto === "dot" ? "DoT" : rawProto;
-  const clientName = dnsClient?.client_info?.name?.trim();
+  const rawName = dnsClient?.client_info?.name?.trim();
+  const nameLower = rawName?.toLowerCase();
+  const clientName =
+    rawName && rawName.length <= CLIENT_NAME_MAX_LENGTH ? rawName : null;
 
   if (!protocol) {
     return t("not_connected_dns", "Not Connected to DNS");
   }
 
   if (detectProfile) {
-    if (clientName?.toLowerCase() === "family") {
+    if (nameLower === "family") {
       return t(
         "connected_family_dns",
         "Connected to Family DNS ({{protocol}})",
         { protocol },
       );
     }
-    if (clientName && clientName.toLowerCase() !== "regular") {
+    if (clientName && nameLower !== "regular") {
       return t(
         "connected_regular_dns_with_name",
         "Connected to Regular DNS ({{protocol}} — {{name}})",
@@ -192,7 +197,7 @@ export async function updateIpv6Status(el) {
   // Probe host down or no IPv6 route: leave the page showing IPv4 only.
   if (!address) return;
 
-  el.textContent = t("ipv6_available", "IPv6: {{address}}", { address });
+  el.textContent = address;
   el.style.display = "";
 }
 

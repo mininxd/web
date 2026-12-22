@@ -16,6 +16,8 @@ function readIpInfoCache(ip, { allowStale = false } = {}) {
     if (!raw) return null;
     const entry = JSON.parse(raw);
     if (!entry?.data) return null;
+    // Only trust the cache when it belongs to the same IP.
+    if (entry.ip !== ip || entry.data.ip !== ip) return null;
     if (!allowStale && Date.now() - entry.timestamp > IP_INFO_CACHE_TTL) {
       return null;
     }
@@ -29,7 +31,7 @@ function writeIpInfoCache(ip, data) {
   try {
     localStorage.setItem(
       `${IP_INFO_CACHE_PREFIX}${ip}`,
-      JSON.stringify({ data, timestamp: Date.now() }),
+      JSON.stringify({ ip, data, timestamp: Date.now() }),
     );
   } catch (error) {
     // Storage may be unavailable (private mode / quota); ignore.
